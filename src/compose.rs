@@ -181,7 +181,7 @@ impl<'s> Corpus<'s> {
                 files.push((f.clone(), self.text_of(f, main)?));
             }
             let tried = translate_program(&files, None)
-                .and_then(|(mut unit, items)| emit_funcs(&mut unit, &items, false));
+                .and_then(|(mut unit, items)| emit_funcs(&mut unit, &items, false, None));
             let e = match tried {
                 Ok(_) => return Ok(have),
                 Err(e) => e,

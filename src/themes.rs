@@ -10,7 +10,7 @@ use regex::Regex;
 
 use crate::ast::Ty;
 use crate::compose::Corpus;
-use crate::emit::{define, emit_funcs};
+use crate::emit::{define, emit_funcs, reachable};
 use crate::error::{Error, Result};
 use crate::spec::{Kind, Program, Spec, Theme, Variant};
 use crate::unit::{External, Items, Unit, rsname, translate_program};
@@ -99,7 +99,7 @@ impl Prelude {
     /// # Errors
     /// If a function does not emit.
     pub fn source(&mut self) -> Result<String> {
-        let funcs = emit_funcs(&mut self.unit, &self.items, true)?;
+        let funcs = emit_funcs(&mut self.unit, &self.items, true, None)?;
         let mut s = header("The AGSL prelude of the app themes: hashes, value noise, fbm.");
         s.push_str("\nuse crate::math::glsl::*;\nuse crate::math::{Vec2, Vec3, vec2, vec3};\n\n");
         s.push_str(&funcs.join("\n"));
@@ -175,7 +175,12 @@ fn program_module(
     let (mut unit, items) = translate_program(&files, Some(&external))?;
     unit.baked = prog.bake.keys().cloned().collect();
     unit.frame_children = unit.children.difference(&unit.baked).cloned().collect();
-    let funcs = emit_funcs(&mut unit, &items, false)?;
+    unit.fold = true;
+    let first = emit_funcs(&mut unit, &items, false, None)?;
+    let live = reachable(&first);
+    unit.used.clear();
+    unit.warn.clear();
+    let funcs = emit_funcs(&mut unit, &items, false, Some(&live))?;
     let used: Vec<&String> = unit
         .used
         .iter()

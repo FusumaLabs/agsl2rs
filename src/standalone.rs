@@ -14,7 +14,7 @@ use crate::unit::{rsname, translate_program};
 /// On a syntax error, an unknown name or function, or a type mismatch, naming the file and line.
 pub fn translate(files: &[(String, String)], module: &str) -> Result<String> {
     let (mut unit, items) = translate_program(files, None)?;
-    let funcs = emit_funcs(&mut unit, &items, false)?;
+    let funcs = emit_funcs(&mut unit, &items, false, None)?;
     let mut out = vec![
         format!("pub mod {module} {{"),
         "    use pixshade_math::glsl::*;".to_string(),

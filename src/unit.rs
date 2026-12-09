@@ -78,6 +78,8 @@ pub struct Unit {
     pub pure: HashSet<String>,
     /// What the program may use from before.
     pub external: External,
+    /// Resolve `if`s on constants (only once the program's own defines are in).
+    pub fold: bool,
     /// Notes about code that was emitted in a less direct shape.
     pub warn: Vec<String>,
 }

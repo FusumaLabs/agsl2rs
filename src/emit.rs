@@ -1045,7 +1045,12 @@ fn has_continue(s: &Stmt) -> bool {
 ///
 /// # Errors
 /// On anything the typing rejects.
-pub fn emit_funcs(unit: &mut Unit, items: &Items, pure: bool) -> Result<Vec<String>> {
+pub fn emit_funcs(
+    unit: &mut Unit,
+    items: &Items,
+    pure: bool,
+    keep: Option<&std::collections::HashSet<String>>,
+) -> Result<Vec<String>> {
     let mut out = Vec::new();
     let mut seen = std::collections::HashSet::new();
     let mut emitted = std::collections::HashSet::new();
@@ -1067,9 +1072,17 @@ pub fn emit_funcs(unit: &mut Unit, items: &Items, pure: bool) -> Result<Vec<Stri
         if emitted.contains(&rname) && func.name != "main" {
             continue;
         }
+        if keep.is_some_and(|k| !k.contains(&rname)) {
+            continue;
+        }
         emitted.insert(rname.clone());
         seen.insert(key);
         let frame = !unit.frame_children.is_empty();
+        let consts = if unit.fold {
+            unit.const_items.clone()
+        } else {
+            Default::default()
+        };
         let mut em = Emit::new(unit, file);
         em.ret = func.ret;
         let mut ps: Vec<String> = Vec::new();
@@ -1089,7 +1102,7 @@ pub fn emit_funcs(unit: &mut Unit, items: &Items, pure: bool) -> Result<Vec<Stri
             }
         }
         let mut lines = Vec::new();
-        for s in &func.body {
+        for s in &fold_top(&func.body, &consts) {
             lines.extend(em.stmts(s, 1)?);
         }
         let rt = if func.ret == Ty::Void {
@@ -1114,4 +1127,112 @@ pub fn define(text: &str, key: &str, value: &str) -> Result<String> {
     let re = Regex::new(&format!(r"\b{}\b", regex::escape(key)))
         .map_err(|e| Error::new(e.to_string()))?;
     Ok(re.replace_all(text, regex::NoExpand(value)).into_owned())
+}
+
+/// The names of the emitted functions that `main_` reaches, by name occurrence in their bodies.
+#[must_use]
+pub fn reachable(funcs: &[String]) -> std::collections::HashSet<String> {
+    let head = |f: &String| {
+        f.strip_prefix("pub fn ")
+            .and_then(|r| r.split('(').next())
+            .map(str::to_string)
+    };
+    let names: Vec<Option<String>> = funcs.iter().map(head).collect();
+    let word = |text: &str, name: &str| {
+        text.match_indices(name).any(|(i, _)| {
+            let b = text.as_bytes();
+            let before = i == 0 || !(b[i - 1].is_ascii_alphanumeric() || b[i - 1] == b'_');
+            let end = i + name.len();
+            let after = end >= b.len() || !(b[end].is_ascii_alphanumeric() || b[end] == b'_');
+            before && after
+        })
+    };
+    let mut live: std::collections::HashSet<String> = ["main_".to_string()].into();
+    loop {
+        let before = live.len();
+        for (f, n) in funcs.iter().zip(&names) {
+            if n.as_ref().is_some_and(|n| live.contains(n)) {
+                for m in names.iter().flatten() {
+                    if !live.contains(m) && word(f, m) {
+                        live.insert(m.clone());
+                    }
+                }
+            }
+        }
+        if live.len() == before {
+            return live;
+        }
+    }
+}
+
+/// The consts of a program, by name: (type, expression, line, file).
+type Consts = std::collections::HashMap<String, (Ty, Expr, u32, String)>;
+
+/// The value of a number literal, with `(..)` and `-` looked through.
+fn literal(e: &Expr, k: &Consts) -> Option<f64> {
+    match e {
+        Expr::Float(t) | Expr::Int(t) => t.trim_end_matches(['f', 'h']).parse().ok(),
+        Expr::Paren(a) => literal(a, k),
+        Expr::Var(n, _) => k.get(n).and_then(|(_, e, ..)| literal(e, k)),
+        Expr::Un(op, a) if op == "-" => literal(a, k).map(|v| -v),
+        _ => None,
+    }
+}
+
+/// `Some(truth)` of a comparison of two literals (what a `#define`d switch leaves behind).
+fn constant_truth(c: &Expr, k: &Consts) -> Option<bool> {
+    match c {
+        Expr::Paren(a) => constant_truth(a, k),
+        Expr::Bin(op, a, b, _) => {
+            let (a, b) = (literal(a, k)?, literal(b, k)?);
+            Some(match op.as_str() {
+                "<" => a < b,
+                ">" => a > b,
+                "<=" => a <= b,
+                ">=" => a >= b,
+                "==" => (a - b).abs() < f64::EPSILON,
+                "!=" => (a - b).abs() >= f64::EPSILON,
+                _ => return None,
+            })
+        }
+        _ => None,
+    }
+}
+
+fn ends_in_return(body: &[Stmt]) -> bool {
+    match body.last() {
+        Some(Stmt::Return(..)) => true,
+        Some(Stmt::Block(b)) => ends_in_return(b),
+        _ => false,
+    }
+}
+
+/// The top-level statements of a function with the `if`s on constants resolved: the branch that cannot run is
+/// dropped, and what follows a branch that always returns goes with it.
+fn fold_top(body: &[Stmt], k: &Consts) -> Vec<Stmt> {
+    let mut out = Vec::new();
+    for s in body {
+        let folded = match s {
+            Stmt::If(c, a, b, _) => constant_truth(c, k).map(|truth| {
+                let taken: Option<&Stmt> = if truth { Some(a) } else { b.as_deref() };
+                taken.map(|t| match t {
+                    Stmt::Block(v) => v.clone(),
+                    other => vec![other.clone()],
+                })
+            }),
+            _ => None,
+        };
+        match folded {
+            None => out.push(s.clone()),
+            Some(None) => {}
+            Some(Some(inner)) => {
+                if ends_in_return(&inner) {
+                    out.extend(fold_top(&inner, k));
+                    break;
+                }
+                out.push(Stmt::Block(fold_top(&inner, k)));
+            }
+        }
+    }
+    out
 }
