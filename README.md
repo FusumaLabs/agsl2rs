@@ -1,7 +1,7 @@
 # agsl2rs
 
 Translates AGSL (Android's shader language, GLSL-flavoured) to Rust that runs on the CPU as plain code and compiles with
-[rust-gpu](https://github.com/Rust-GPU/rust-gpu) for the GPU. It was written to bring the shader themes of the Porsche
+[rust-gpu](https://github.com/Rust-GPU/rust-gpu) for the GPU. It was written to bring the shader themes of an Android app
 app into [pixshade](https://github.com/FusumaLabs/pixshade), and it also translates any single shader.
 
 A typed translator, not a text rewrite: scalars, `vec2`-`vec4`, `mat2`/`mat3`, `int`/`bool`, functions with `out` and
@@ -18,7 +18,6 @@ agsl2rs translate -m sky sky.agsl            # one shader to a Rust module on st
 agsl2rs translate helpers.agsl main.agsl     # helpers first, the file with main last
 agsl2rs check --agsl <app>/resources/agsl    # every main of the app translates?
 agsl2rs themes --agsl <app>/resources/agsl --pixshade ~/Projects/pixshade
-agsl2rs tracks --kotlin MissionSTrackData.kt --out th_missions_tracks.rs
 ```
 
 `translate` writes `pub mod <name>` with a `U` struct of the uniforms the code reads, the consts, and the functions;
@@ -36,7 +35,7 @@ nu scripts/agsl2rs.nu check [main]           # translate every main (or one)
 nu scripts/agsl2rs.nu translate -m sky sky.agsl
 ```
 
-Paths come from `AGSL_ROOT`, `PIXSHADE_DIR`, `MISSION_TRACKS_KT`, else the usual places under `$HOME`;
+Paths come from `AGSL_ROOT`, `PIXSHADE_DIR`, else the usual places under `$HOME`;
 `AGSL2RS_BIN` runs an installed binary instead of `cargo run`.
 
 ## The spec

@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 # ── agsl2rs · scripts ─────────────────────────────────────────────────
-# Drives the `agsl2rs` binary: regenerate the legendary-theme effects of a pixshade checkout, check that every AGSL
+# Drives the `agsl2rs` binary: regenerate the app-theme effects of a pixshade checkout, check that every AGSL
 # program of the app still translates, translate a file. The binary is `target/release/agsl2rs` (built on demand) or the
 # one on PATH when AGSL2RS_BIN is set.
 #
@@ -9,7 +9,6 @@
 #   nu scripts/agsl2rs.nu translate shader.agsl  # one file to Rust on stdout
 
 const DEFAULT_AGSL = "Projects/paf-themes/core/ui-components/porsche-design-system/global/src/main/resources/agsl"
-const DEFAULT_TRACKS = "Projects/paf-themes/core/ui-components/porsche-design-system/global/src/main/kotlin/com/porsche/designsystem/v3/global/legendary/missions/MissionSTrackData.kt"
 
 export def repo-root [] { $env.FILE_PWD | path dirname }
 
@@ -21,11 +20,6 @@ export def agsl-root [] {
 # The pixshade checkout: PIXSHADE_DIR, else ~/Projects/pixshade.
 export def pixshade-dir [] {
     $env.PIXSHADE_DIR? | default ($env.HOME | path join Projects pixshade)
-}
-
-# The Kotlin file the Mission S circuits come from.
-export def tracks-kotlin [] {
-    $env.MISSION_TRACKS_KT? | default ($env.HOME | path join $DEFAULT_TRACKS)
 }
 
 # The command line that runs the binary with `args`.
@@ -42,11 +36,10 @@ def --wrapped agsl2rs [...args: string] {
     }
 }
 
-# Regenerate the legendary-theme effects (th_*.rs, th_groups.rs, the registration) into a pixshade checkout.
+# Regenerate the app-theme effects (th_*.rs, th_groups.rs, the registration) into a pixshade checkout.
 def "main themes" [] {
     let root = (repo-root)
     agsl2rs themes --agsl (agsl-root) --pixshade (pixshade-dir) --spec ($root | path join themes.toml)
-    agsl2rs tracks --kotlin (tracks-kotlin) --out ((pixshade-dir) | path join src shaders th_missions_tracks.rs)
     cd (pixshade-dir)
     ^cargo fmt --all
 }

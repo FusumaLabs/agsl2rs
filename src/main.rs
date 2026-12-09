@@ -6,10 +6,10 @@ use std::process::ExitCode;
 
 use agsl2rs::compose::Corpus;
 use agsl2rs::spec::Spec;
-use agsl2rs::{Error, Result, themes, tracks};
+use agsl2rs::{Error, Result, themes};
 use clap::{Parser, Subcommand};
 
-/// Translate AGSL shaders to Rust, and generate the legendary-theme effects of pixshade.
+/// Translate AGSL shaders to Rust, and generate the app-theme effects of pixshade.
 #[derive(Parser)]
 #[command(version, about)]
 struct Cli {
@@ -19,7 +19,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Generate every `th_*.rs` of the legendary themes into a pixshade checkout.
+    /// Generate every `th_*.rs` of the app themes into a pixshade checkout.
     Themes {
         /// The app's AGSL directory (`.../resources/agsl`).
         #[arg(long, env = "AGSL_ROOT")]
@@ -42,15 +42,6 @@ enum Cmd {
         /// Write here instead of stdout.
         #[arg(long, short)]
         out: Option<PathBuf>,
-    },
-    /// Write the Mission S circuits (`th_missions_tracks.rs`) from the app's Kotlin track data.
-    Tracks {
-        /// `MissionSTrackData.kt`.
-        #[arg(long, env = "MISSION_TRACKS_KT")]
-        kotlin: PathBuf,
-        /// Where to write.
-        #[arg(long)]
-        out: PathBuf,
     },
     /// Show which helper files each AGSL `main` needs, and fail if one does not translate.
     Check {
@@ -89,10 +80,6 @@ fn run(cli: Cli) -> Result<()> {
                 Some(path) => fs::write(path, rust)?,
                 None => print!("{rust}"),
             }
-            Ok(())
-        }
-        Cmd::Tracks { kotlin, out } => {
-            fs::write(out, tracks::render(&fs::read_to_string(kotlin)?)?)?;
             Ok(())
         }
         Cmd::Check { agsl, spec, main } => {

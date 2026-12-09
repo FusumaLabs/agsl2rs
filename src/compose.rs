@@ -34,7 +34,10 @@ fn read_all(root: &Path, spec: &Spec) -> Result<(BTreeMap<String, String>, Strin
     let mut files = Vec::new();
     for dir in fs::read_dir(root)? {
         let dir = dir?.path();
-        if !dir.is_dir() {
+        let skipped = dir
+            .file_name()
+            .is_some_and(|n| spec.skip.iter().any(|s| n == s.as_str()));
+        if !dir.is_dir() || skipped {
             continue;
         }
         for f in fs::read_dir(&dir)? {

@@ -3,14 +3,12 @@
 
 use std/assert
 use runner.nu *
-use ../agsl2rs.nu [agsl-root pixshade-dir tracks-kotlin run-args]
+use ../agsl2rs.nu [agsl-root pixshade-dir run-args]
 
 def "test paths: environment wins, else the usual place under HOME" [] {
     with-env {AGSL_ROOT: "/x/agsl"} { assert equal (agsl-root) "/x/agsl" }
     with-env {PIXSHADE_DIR: "/x/px"} { assert equal (pixshade-dir) "/x/px" }
-    with-env {MISSION_TRACKS_KT: "/x/t.kt"} { assert equal (tracks-kotlin) "/x/t.kt" }
     assert (agsl-root | str ends-with "resources/agsl")
-    assert (tracks-kotlin | str ends-with "MissionSTrackData.kt")
 }
 
 def "test run: the binary runs from the repo manifest in release" [] {

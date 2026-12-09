@@ -26,7 +26,7 @@ test-nu:
 # The gate before every commit.
 check-all: fmt clippy test test-nu
 
-# Regenerate the legendary-theme effects into a pixshade checkout (PIXSHADE_DIR, AGSL_ROOT).
+# Regenerate the app-theme effects into a pixshade checkout (PIXSHADE_DIR, AGSL_ROOT).
 themes:
     nu scripts/agsl2rs.nu themes
 

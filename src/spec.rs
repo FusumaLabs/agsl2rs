@@ -97,6 +97,9 @@ pub struct Theme {
 /// The whole spec.
 #[derive(Clone, Debug, Deserialize)]
 pub struct Spec {
+    /// Directories of the AGSL root that are left out (themes that are not translated).
+    #[serde(default)]
+    pub skip: Vec<String>,
     /// `{{NAME}}` placeholders the Kotlin substitutes into the AGSL.
     #[serde(default)]
     pub values: IndexMap<String, String>,

@@ -1,7 +1,10 @@
-# What the legendary themes' Kotlin fed their AGSL programs, and how each becomes a pixshade effect.
+# What the app themes' Kotlin fed their AGSL programs, and how each becomes a pixshade effect.
 #
 # Colours are the themes' own, so each effect ignores the palette. `u` sets uniforms by AGSL name to a Rust expression
 # over `c: &Ctx`; slots not named stay zero. A day of 120 s stands in for the clock the app feeds.
+
+# Themes of the app that are not translated.
+skip = ["missions", "turbotransform"]
 
 [values]
 # `{{NAME}}` placeholders the Kotlin substitutes into the AGSL.
@@ -19,18 +22,6 @@ DUNE_STORM_PERIOD = "10.0"
 DUNE_STORM_LENGTH = "6.5"
 CYBERPUNK_SURGE_PERIOD = "5.0"
 CYBERPUNK_SURGE_START = "3.7"
-"TurboTransformTiming.CYCLE" = "30.0"
-"TurboTransformTiming.TO_ROBOT" = "6.0"
-"TurboTransformTiming.TO_CAR" = "20.0"
-"TurboTransformTiming.CHANGE" = "3.0"
-"TurboTransformTiming.ROBOT" = "0.0"
-"MissionSScreenTiming.BURN_FROM" = "10.0"
-"MissionSScreenTiming.REDRAW_FROM" = "16.0"
-"MissionSScreenTiming.LAP" = "1.3"
-"MissionSScreenTiming.STAGGER" = "0.9"
-"MissionSScreenTiming.GHOST" = "0.3"
-"MissionSRegions.MAX" = "12"
-"TurboTransformRegions.MAX" = "12"
 
 [inline]
 # `{{NAME}}` replaced by the text of a file.
@@ -67,11 +58,8 @@ cyberpunk_night_city_cyan = "Cities & streets"
 cyberpunk_night_city_rain = "Cities & streets"
 blade_city = "Cities & streets"
 blade_city_clear = "Cities & streets"
-turbo_city = "Cities & streets"
 matrix_flight = "Neon & HUDs"
 synthwave_scene = "Neon & HUDs"
-mission_s_lines = "Waves & flow"
-mission_s_lines_light = "Waves & flow"
 mario_pixel_sky = "Game & pixel scenes"
 mario_pixel_sky_night = "Game & pixel scenes"
 mario_pixel_sky_rain = "Game & pixel scenes"
@@ -96,9 +84,6 @@ synthwave_screen_glitch = "Glitch & distortion"
 blade_title = "Glitch & distortion"
 blade_screen = "Glitch & distortion"
 jedi_title = "Glitch & distortion"
-mission_screen = "Glitch & distortion"
-mission_title = "Glitch & distortion"
-turbo_screen = "Glitch & distortion"
 expedition_gommage = "Glitch & distortion"
 lunar_gommage = "Glitch & distortion"
 dune_storm = "Glitch & distortion"
@@ -884,90 +869,6 @@ desc = "Strips of the screen shear sideways with hot and cool ghosts"
 [theme.program.u]
 tint2 = "hexc(0xFF003C)"
 params = "hexc(0x2FD6D0)"
-
-[[theme]]
-id = "turbotransform"
-title = "Turbo Transform: a red car that changes into a robot, in a metal city of blue light."
-bg = 0x05070D
-
-[[theme.program]]
-id = "turbo_city"
-mod = "p_turbo_city_main"
-name = "Turbo city"
-kind = "gen"
-main = "turbotransform/turbo_city_main.agsl"
-desc = "A metal city at night: towers in three layers, skyways with traffic, searchlights and hexagon plating, with a red car that changes into a robot every thirty seconds"
-[theme.program.u]
-tint = "hexc(0xD90F1A)"
-tint2 = "hexc(0x2E9BFF)"
-params = "hexc(0xCCD4E0)"
-
-[[theme.program]]
-id = "turbo_screen"
-name = "Turbo screen change"
-kind = "post"
-main = "turbotransform/turbo_screen_main.agsl"
-desc = "Cards break into plates that turn and slide about, seams lit and electricity arcing, every eight seconds"
-pre = "    let (w, h) = (c.w as f32, c.h as f32);\n    let mut tiles = [Vec4::splat(0.0); 12];\n    let mut t = 0;\n    while t < 6 {\n        let (col, row) = ((t % 2) as f32, (t / 2) as f32);\n        tiles[t] = vec4(w * (0.05 + 0.47 * col), h * (0.07 + 0.31 * row), w * 0.43, h * 0.27);\n        t += 1;\n    }"
-[theme.program.u]
-tint = "hexc(0xD90F1A)"
-tint2 = "hexc(0x2E9BFF)"
-rects = "tiles"
-params = "vec4(c.time % 8.0, 6.0, c.h as f32 * 0.07, 0.0)"
-
-[[theme]]
-id = "missions"
-title = "Mission S: signal red, black and white, with a laser line for every letter."
-bg = 0x0B0708
-
-[[theme.program]]
-id = "mission_screen"
-name = "Mission S screen burn"
-kind = "post"
-main = "missions/mission_screen.agsl"
-desc = "Cards are burned away by a running light, tile by tile, and drawn again in lines"
-pre = "    let (w, h) = (c.w as f32, c.h as f32);\n    let mut tiles = [Vec4::splat(0.0); 12];\n    let mut t = 0;\n    while t < 6 {\n        let (col, row) = ((t % 2) as f32, (t / 2) as f32);\n        tiles[t] = vec4(w * (0.05 + 0.47 * col), h * (0.07 + 0.31 * row), w * 0.43, h * 0.27);\n        t += 1;\n    }"
-[theme.program.u]
-tint = "hexc(0xD0202E)"
-tint2 = "hexc(0xD0202E)"
-params = "hexc(0xF1BCC0)"
-rects = "tiles"
-params3 = "vec4(c.time % 26.0, 6.0, 14.0, 0.0)"
-
-[[theme.program]]
-id = "mission_title"
-name = "Mission S title"
-kind = "post"
-main = "missions/mission_title.agsl"
-desc = "Each letter is drawn by its own laser line, catches a gloss, stays a while and burns away"
-[theme.program.u]
-tint = "hexc(0xF4F2F2)"
-tint2 = "hexc(0xD0202E)"
-params = "hexc(0xEA9BA1)"
-
-[[theme.program]]
-id = "mission_s_lines"
-mod = "p_mission_s"
-name = "Mission S lines"
-kind = "gen"
-main = "missions/mission_s.agsl"
-desc = "Silky red lines flow along the roof, belt and sill of the car, unite into the profile of a racing circuit, rise to its plan with a light racing round it and flow away again"
-pre = "    let m = super::th_missions_sample::sample(c.time);"
-[theme.program.u]
-params = "vec4(1.0, 0.0, 0.0, 0.0)"
-pts = "m.pts"
-ext = "m.ext"
-st = "m.st"
-sd = "m.sd"
-rv = "m.rv"
-[[theme.program.variant]]
-id = "mission_s_lines"
-[[theme.program.variant]]
-id = "mission_s_lines_light"
-name = "Mission S lines (light)"
-desc = "The same lines on the light look"
-[theme.program.variant.u]
-params = "vec4(0.0, 0.0, 0.0, 0.0)"
 
 [[theme]]
 id = "jedi"
