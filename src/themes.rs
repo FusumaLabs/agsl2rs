@@ -532,7 +532,7 @@ fn family_of(theme: &str) -> &'static str {
         "bladerunner" | "cyberpunk" | "synthwave" => "Cyberpunk",
         "matrix" => "Matrix",
         "retroterminal" | "noir" => "Retro",
-        "supermario" | "minecraft" => "Pixel",
+        "pixelsky" | "blocky" => "Pixel",
         "ghibli" | "moebius" => "Ghibli",
         _ => "Nature",
     }

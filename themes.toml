@@ -60,12 +60,12 @@ blade_city = "Cities & streets"
 blade_city_clear = "Cities & streets"
 matrix_flight = "Neon & HUDs"
 synthwave_scene = "Neon & HUDs"
-mario_pixel_sky = "Game & pixel scenes"
-mario_pixel_sky_night = "Game & pixel scenes"
-mario_pixel_sky_rain = "Game & pixel scenes"
-mc_sky = "Game & pixel scenes"
-mc_sky_night = "Game & pixel scenes"
-mc_sky_rain = "Game & pixel scenes"
+pixel_sky = "Game & pixel scenes"
+pixel_sky_night = "Game & pixel scenes"
+pixel_sky_rain = "Game & pixel scenes"
+blocky_sky = "Game & pixel scenes"
+blocky_sky_night = "Game & pixel scenes"
+blocky_sky_rain = "Game & pixel scenes"
 retro_crt_green = "CRT & screens"
 retro_crt_amber = "CRT & screens"
 noir_film = "CRT & screens"
@@ -991,12 +991,12 @@ tint = "hexc(0x4DFF6A)"
 params = "vec4(0.0, 1.0, 0.0, 0.0)"
 
 [[theme]]
-id = "supermario"
-title = "Super Mario: a pixel-art overworld that runs by itself."
+id = "pixelsky"
+title = "Pixel sky: a pixel-art sky with its weather."
 bg = 0x5C94FC
 
 [[theme.program]]
-id = "mario_pixel_sky"
+id = "pixel_sky"
 mod = "p_pixel_back"
 name = "Pixel sky"
 kind = "gen"
@@ -1013,9 +1013,9 @@ params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
 [theme.program.define]
 LAYER_VALUE = "0.0"
 [[theme.program.variant]]
-id = "mario_pixel_sky"
+id = "pixel_sky"
 [[theme.program.variant]]
-id = "mario_pixel_sky_night"
+id = "pixel_sky_night"
 name = "Pixel sky (night)"
 desc = "The same sky at night, with stars"
 [theme.program.variant.u]
@@ -1023,7 +1023,7 @@ params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
 params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
 params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
 [[theme.program.variant]]
-id = "mario_pixel_sky_rain"
+id = "pixel_sky_rain"
 name = "Pixel sky (rain)"
 desc = "The same sky under rain"
 [theme.program.variant.u]
@@ -1032,7 +1032,7 @@ params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
 params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
 
 [[theme.program]]
-id = "mario_pixel_clouds"
+id = "pixel_clouds"
 mod = "p_pixel_mid"
 name = "Pixel clouds"
 kind = "post"
@@ -1049,34 +1049,14 @@ params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
 [theme.program.define]
 LAYER_VALUE = "1.0"
 
-[[theme.program]]
-id = "mario_runner"
-mod = "p_pixel_front"
-name = "Mario runner"
-kind = "post"
-main = "supermario/pixel.agsl"
-desc = "Mario runs along the ground in front of the picture, in pixels"
-[theme.program.u]
-tint = "hexc(0xFFF3B0)"
-tint2 = "hexc(0xFFC72C)"
-params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
-params = "vec4((c.time * 0.12 % 1.2 - 0.1) * c.w as f32, 0.0, c.time * 8.0, c.h as f32 * 0.12)"
-params11 = "vec4(0.0, 1.0, 0.0, 0.0)"
-params14 = "vec4(0.0, 0.0, 0.0, 1.0)"
-params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
-params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
-params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
-[theme.program.define]
-LAYER_VALUE = "2.0"
-
 [[theme]]
-id = "minecraft"
-title = "Minecraft: a blocky overworld."
+id = "blocky"
+title = "Blocky sky: a square sun, moon and clouds."
 bg = 0x5C94FC
 
 [[theme.program]]
-id = "mc_sky"
-mod = "p_minecraft_back"
+id = "blocky_sky"
+mod = "p_blocky_back"
 name = "Blocky sky"
 kind = "gen"
 main = "minecraft/minecraft.agsl"
@@ -1092,9 +1072,9 @@ params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
 [theme.program.define]
 LAYER_VALUE = "0.0"
 [[theme.program.variant]]
-id = "mc_sky"
+id = "blocky_sky"
 [[theme.program.variant]]
-id = "mc_sky_night"
+id = "blocky_sky_night"
 name = "Blocky sky (night)"
 desc = "The same sky at night"
 [theme.program.variant.u]
@@ -1102,7 +1082,7 @@ params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
 params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
 params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
 [[theme.program.variant]]
-id = "mc_sky_rain"
+id = "blocky_sky_rain"
 name = "Blocky sky (rain)"
 desc = "The same sky under rain"
 [theme.program.variant.u]
@@ -1111,8 +1091,8 @@ params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
 params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
 
 [[theme.program]]
-id = "mc_clouds"
-mod = "p_minecraft_sky"
+id = "blocky_clouds"
+mod = "p_blocky_sky"
 name = "Blocky clouds"
 kind = "post"
 main = "minecraft/minecraft.agsl"
@@ -1128,20 +1108,3 @@ params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
 [theme.program.define]
 LAYER_VALUE = "1.0"
 
-[[theme.program]]
-id = "mc_ground"
-mod = "p_minecraft_scene"
-name = "Blocky ground"
-kind = "post"
-main = "minecraft/minecraft.agsl"
-desc = "Grass and dirt blocks along the bottom of the picture"
-[theme.program.u]
-tint = "hexc(0xFFFFFF)"
-tint2 = "hexc(0xFFFFFF)"
-params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
-params = "vec4(0.0, 0.0, 0.0, c.h as f32 * 0.12)"
-params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
-params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
-params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
-[theme.program.define]
-LAYER_VALUE = "2.0"
