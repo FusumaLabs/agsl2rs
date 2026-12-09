@@ -380,12 +380,15 @@ fn theme_file(corpus: &Corpus<'_>, theme: &Theme, pre: &Prelude) -> Result<(Stri
                 "/// {name}: {desc}\n{}",
                 wrapper(prog, &module, theme, &module_name, v)?
             ));
-            rows.push(format!("    Info::{ctor}(\n        \"{id}\",\n        \"{name}\",\n        F,\n        \"{desc}\",\n        {id},\n    ),"));
+            rows.push(format!("    #[cfg(feature = \"{}\")]\n    Info::{ctor}(\n        \"{id}\",\n        \"{name}\",\n        F,\n        \"{desc}\",\n        {id},\n    ),", family_of(&theme.id).to_lowercase()));
         }
     }
     let mut text = header(&theme.title);
     text.push_str("\nuse crate::frame::{Ctx, Frame};\nuse crate::math::glsl::*;\nuse crate::math::{Vec2, Vec3, vec2, vec3};\nuse crate::{Family, Info};\n\n");
-    text.push_str("const F: Family = Family::Legendary;\n\n");
+    text.push_str(&format!(
+        "const F: Family = Family::{};\n\n",
+        family_of(&theme.id)
+    ));
     text.push_str(HELPERS);
     text.push_str(&format!(
         "\n/// The effects of this theme.\npub const SHADERS: &[Info] = &[\n{}\n];\n\n",
@@ -523,4 +526,16 @@ pub fn emit_all(corpus: &Corpus<'_>, pixshade: &Path) -> Result<Vec<String>> {
         groups_source(corpus.spec()),
     )?;
     Ok(notes)
+}
+
+/// The pixshade family a theme's effects are filed under, by what they look like.
+fn family_of(theme: &str) -> &'static str {
+    match theme {
+        "bladerunner" | "cyberpunk" | "synthwave" | "turbotransform" => "Cyberpunk",
+        "matrix" => "Matrix",
+        "retroterminal" | "noir" => "Retro",
+        "supermario" | "minecraft" => "Pixel",
+        "ghibli" | "moebius" => "Ghibli",
+        _ => "Nature",
+    }
 }
