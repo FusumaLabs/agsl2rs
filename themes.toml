@@ -1,0 +1,1246 @@
+# What the legendary themes' Kotlin fed their AGSL programs, and how each becomes a pixshade effect.
+#
+# Colours are the themes' own, so each effect ignores the palette. `u` sets uniforms by AGSL name to a Rust expression
+# over `c: &Ctx`; slots not named stay zero. A day of 120 s stands in for the clock the app feeds.
+
+[values]
+# `{{NAME}}` placeholders the Kotlin substitutes into the AGSL.
+EXPEDITION_SURGE_PERIOD = "9.0"
+EXPEDITION_SURGE_LENGTH = "3.2"
+LUNAR_SURGE_PERIOD = "9.0"
+LUNAR_SURGE_LENGTH = "3.2"
+JEDI_WAVE_PERIOD = "10.0"
+JEDI_HOLO_STAGGER = "0.5"
+JEDI_HOLO_SECONDS = "2.0"
+BLADE_SURGE_START = "5.6"
+BLADE_SURGE_PERIOD = "7.0"
+BLADE_SURGE_LENGTH = "1.3"
+DUNE_STORM_PERIOD = "10.0"
+DUNE_STORM_LENGTH = "6.5"
+CYBERPUNK_SURGE_PERIOD = "5.0"
+CYBERPUNK_SURGE_START = "3.7"
+"TurboTransformTiming.CYCLE" = "30.0"
+"TurboTransformTiming.TO_ROBOT" = "6.0"
+"TurboTransformTiming.TO_CAR" = "20.0"
+"TurboTransformTiming.CHANGE" = "3.0"
+"TurboTransformTiming.ROBOT" = "0.0"
+"MissionSScreenTiming.BURN_FROM" = "10.0"
+"MissionSScreenTiming.REDRAW_FROM" = "16.0"
+"MissionSScreenTiming.LAP" = "1.3"
+"MissionSScreenTiming.STAGGER" = "0.9"
+"MissionSScreenTiming.GHOST" = "0.3"
+"MissionSRegions.MAX" = "12"
+"TurboTransformRegions.MAX" = "12"
+
+[inline]
+# `{{NAME}}` replaced by the text of a file.
+SYNTHWAVE_WAVE_AGSL = "synthwave/synthwave_wave.agsl"
+
+[compose_extra]
+# Text added before a main while looking for the helper files it needs.
+"cyberpunk/cyberpunk_backdrop.agsl" = "const float STREET = 0.44;\n"
+"cyberpunk/skyline_bake.agsl" = "const float STREET = 0.44;\n"
+
+[defines]
+# Names replaced by a literal in one main file (and its helpers).
+
+[defines."expedition/gommage_body.agsl"]
+BACKDROP_R = "0.05"
+BACKDROP_G = "0.04"
+BACKDROP_B = "0.04"
+
+[defines."lunar/lunar_gommage.agsl"]
+BACKDROP_R = "0.05"
+BACKDROP_G = "0.04"
+BACKDROP_B = "0.04"
+
+[defines."supermario/pixel.agsl"]
+LAYER_VALUE = "2.0"
+
+[defines."minecraft/minecraft.agsl"]
+LAYER_VALUE = "2.0"
+
+[groups]
+# How the gallery groups an effect; the rest is "Landscapes & weather" (generators) or "Overlays & particles".
+cyberpunk_night_city = "Cities & streets"
+cyberpunk_night_city_cyan = "Cities & streets"
+cyberpunk_night_city_rain = "Cities & streets"
+blade_city = "Cities & streets"
+blade_city_clear = "Cities & streets"
+turbo_city = "Cities & streets"
+matrix_flight = "Neon & HUDs"
+synthwave_scene = "Neon & HUDs"
+mission_s_lines = "Waves & flow"
+mission_s_lines_light = "Waves & flow"
+mario_pixel_sky = "Game & pixel scenes"
+mario_pixel_sky_night = "Game & pixel scenes"
+mario_pixel_sky_rain = "Game & pixel scenes"
+mc_sky = "Game & pixel scenes"
+mc_sky_night = "Game & pixel scenes"
+mc_sky_rain = "Game & pixel scenes"
+retro_crt_green = "CRT & screens"
+retro_crt_amber = "CRT & screens"
+noir_film = "CRT & screens"
+noir_film_paper = "CRT & screens"
+synthwave_tape = "CRT & screens"
+synthwave_filter = "CRT & screens"
+blade_hud = "CRT & screens"
+cyberpunk_scan = "CRT & screens"
+jedi_hologram = "CRT & screens"
+matrix_glitch = "Glitch & distortion"
+matrix_screen_glitch = "Glitch & distortion"
+cyberpunk_glitch_title = "Glitch & distortion"
+cyberpunk_component_glitch = "Glitch & distortion"
+synthwave_hacker_title = "Glitch & distortion"
+synthwave_screen_glitch = "Glitch & distortion"
+blade_title = "Glitch & distortion"
+blade_screen = "Glitch & distortion"
+jedi_title = "Glitch & distortion"
+mission_screen = "Glitch & distortion"
+mission_title = "Glitch & distortion"
+turbo_screen = "Glitch & distortion"
+expedition_gommage = "Glitch & distortion"
+lunar_gommage = "Glitch & distortion"
+dune_storm = "Glitch & distortion"
+synthwave_surge = "Glitch & distortion"
+matrix_surge = "Glitch & distortion"
+jedi_battle = "Space & sacred geometry"
+jedi_battle_resistance = "Space & sacred geometry"
+
+[[theme]]
+id = "winter"
+title = "Winter: snow in two layers."
+bg = 0x06161A
+
+[[theme.program]]
+id = "winter_snow_back"
+name = "Winter snow"
+kind = "gen"
+main = "winter/winter_back.agsl"
+desc = "Falling flakes with crystal arms and a snowflake in each top corner, behind the interface"
+[theme.program.u]
+tint = "hexc(0xF5F9FF)"
+
+[[theme.program]]
+id = "winter_snow_front"
+name = "Winter frost"
+kind = "post"
+main = "winter/winter_front.agsl"
+desc = "Big flakes drifting in front and a frosted rim"
+[theme.program.u]
+tint = "hexc(0xF5F9FF)"
+tint2 = "hexc(0x9FB8D6)"
+
+[[theme]]
+id = "retroterminal"
+title = "Retro terminal: a CRT in front of the picture."
+bg = 0x020A04
+
+[[theme.program]]
+id = "retro_crt_green"
+mod = "p_retroterminal"
+name = "Green CRT"
+kind = "post"
+main = "retroterminal/retroterminal.agsl"
+desc = "Scanlines, phosphor flicker, a rolling refresh bar, static and a curved vignette in phosphor green"
+[theme.program.u]
+tint = "hexc(0x2BFF5E)"
+tint2 = "hexc(0xC4FFCF)"
+[[theme.program.variant]]
+id = "retro_crt_green"
+[[theme.program.variant]]
+id = "retro_crt_amber"
+name = "Amber CRT"
+desc = "The same CRT in amber phosphor"
+[theme.program.variant.u]
+tint = "hexc(0xFFB000)"
+tint2 = "hexc(0xFFE6B0)"
+
+[[theme]]
+id = "noir"
+title = "Noir: old film over the picture."
+bg = 0x050506
+
+[[theme.program]]
+id = "noir_film"
+mod = "p_film"
+name = "Noir film"
+kind = "post"
+main = "noir/film.agsl"
+desc = "Jumping fine grain, lamp flicker, scratches, dust and a vignette: white light on the dark look"
+[theme.program.u]
+frame = "floor(c.time * 12.0) % 4096.0"
+paper = "0.0"
+[[theme.program.variant]]
+id = "noir_film"
+[[theme.program.variant]]
+id = "noir_film_paper"
+name = "Noir film (paper)"
+desc = "The same film on a light page: it turns to ink"
+[theme.program.variant.u]
+paper = "1.0"
+
+[[theme]]
+id = "matrix"
+title = "Matrix: falling code, a glitching screen and a flight through the rain."
+bg = 0x000A04
+
+[[theme.program]]
+id = "matrix_rain_front"
+name = "Matrix rain (front)"
+kind = "post"
+main = "matrix/front_main.agsl"
+desc = "Rune rain in front of the interface, bright heads and fading tails"
+[theme.program.u]
+tint = "hexc(0x00FF66)"
+tint2 = "hexc(0xB6FFCF)"
+
+[[theme.program]]
+id = "matrix_rain_mid"
+name = "Matrix rain (mid)"
+kind = "post"
+main = "matrix/mid_main.agsl"
+desc = "The mid layer of falling runes, dimmer and slower than the front"
+[theme.program.u]
+tint = "hexc(0x00FF66)"
+tint2 = "hexc(0xB6FFCF)"
+
+[[theme.program]]
+id = "matrix_surge"
+name = "Matrix surge"
+kind = "post"
+main = "matrix/surge_main.agsl"
+desc = "A wave of code that sweeps the screen now and then"
+[theme.program.u]
+tint = "hexc(0x00FF66)"
+tint2 = "hexc(0xB6FFCF)"
+
+[[theme.program]]
+id = "matrix_flight"
+name = "Matrix flight"
+kind = "gen"
+main = "matrix/flight.agsl"
+desc = "Flying through endless walls of falling code"
+[theme.program.u]
+tint = "hexc(0x00FF66)"
+tint2 = "hexc(0xB6FFCF)"
+
+[[theme.program]]
+id = "matrix_glitch"
+name = "Matrix glitch"
+kind = "post"
+main = "matrix/glitch.agsl"
+desc = "Rows slide sideways and break into code, then settle"
+[theme.program.u]
+tint = "hexc(0x00FF66)"
+tint2 = "hexc(0xB6FFCF)"
+
+[[theme.program]]
+id = "matrix_screen_glitch"
+name = "Matrix screen glitch"
+kind = "post"
+main = "matrix/screen_glitch.agsl"
+desc = "Whatever is on screen is read out as a grid of code, cell by cell"
+[theme.program.u]
+tint = "hexc(0x00FF66)"
+tint2 = "hexc(0xB6FFCF)"
+
+[[theme]]
+id = "cyberpunk"
+title = "Cyberpunk: neon glitches over the picture."
+bg = 0x050505
+
+[[theme.program]]
+id = "cyberpunk_scan"
+name = "Cyberpunk scan"
+kind = "post"
+main = "cyberpunk/cyberpunk.agsl"
+desc = "Cyan and magenta scan lines, flicker and a glitch band over everything"
+[theme.program.u]
+tint = "hexc(0x00E5FF)"
+tint2 = "hexc(0xFF2E88)"
+intensity = "0.4"
+
+[[theme.program]]
+id = "cyberpunk_glitch_title"
+name = "Cyberpunk glitch title"
+kind = "post"
+main = "cyberpunk/glitch_title.agsl"
+desc = "Rows tear sideways and ghost in hot red and cool cyan, on a five second beat"
+[theme.program.u]
+tint = "hexc(0xFCEE09)"
+tint2 = "hexc(0xFF003C)"
+params = "hexc(0x00F0FF)"
+
+[[theme.program]]
+id = "cyberpunk_component_glitch"
+name = "Cyberpunk component glitch"
+kind = "post"
+main = "cyberpunk/cyberpunk_component.agsl"
+desc = "Blocks of the interface break up with hot and cool ghosts"
+[theme.program.u]
+tint = "hexc(0xFF003C)"
+tint2 = "hexc(0x00F0FF)"
+
+[[theme.program]]
+id = "p_skyline_bake"
+mod = "p_skyline_bake"
+name = ""
+kind = "lib"
+main = "cyberpunk/skyline_bake.agsl"
+desc = ""
+extra = "const float STREET = 0.44;\n"
+
+[[theme.program]]
+id = "cyberpunk_night_city"
+mod = "p_cyberpunk_backdrop"
+name = "Night City"
+kind = "gen"
+main = "cyberpunk/cyberpunk_backdrop.agsl"
+desc = "A skyline of towers in three layers with blinking aircraft lights, a moon, comets and flyers"
+pre = "    let aspect = c.w as f32 / c.h as f32;\n    let tpu = 0.85 * c.h as f32;\n    let sky_h = floor(0.62 * tpu + 0.5);\n    let ideal0 = tpu / 4.0;\n    let towers0 = floor(3.0 * aspect * 4.0 + 0.5).clamp(4.0, (4096.0 / ideal0).max(4.0));\n    let tpt0 = floor(towers0 * ideal0 + 0.5) / towers0;\n    let ideal1 = tpu / 6.6;\n    let towers1 = floor(3.0 * aspect * 6.6 + 0.5).clamp(4.0, (4096.0 / ideal1).max(4.0));\n    let tpt1 = floor(towers1 * ideal1 + 0.5) / towers1;\n    let ideal2 = tpu / 9.2;\n    let towers2 = floor(3.0 * aspect * 9.2 + 0.5).clamp(4.0, (4096.0 / ideal2).max(4.0));\n    let tpt2 = floor(towers2 * ideal2 + 0.5) / towers2;"
+extra = "const float STREET = 0.44;\n"
+[theme.program.u]
+tint = "hexc(0xFCEE09)"
+tint2 = "hexc(0xFF003C)"
+params = "hexc(0x00F0FF)"
+skyA = "vec4(towers0, towers1, towers2, tpu)"
+skyB = "vec4(tpt0, tpt1, tpt2, sky_h)"
+params3 = "vec4(0.2, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
+[theme.program.bake.sky0]
+mod = "p_skyline_bake"
+[theme.program.bake.sky0.set]
+resolution = "vec2(self.skyA.x * self.skyB.x, self.skyB.w)"
+time = "0.0"
+tint = "self.tint"
+tint2 = "self.tint2"
+params = "self.params"
+bake = "vec4(self.skyA.x, self.skyB.x, self.skyA.w, 0.0)"
+[theme.program.bake.sky1]
+mod = "p_skyline_bake"
+[theme.program.bake.sky1.set]
+resolution = "vec2(self.skyA.y * self.skyB.y, self.skyB.w)"
+time = "0.0"
+tint = "self.tint"
+tint2 = "self.tint2"
+params = "self.params"
+bake = "vec4(self.skyA.y, self.skyB.y, self.skyA.w, 1.0)"
+[theme.program.bake.sky2]
+mod = "p_skyline_bake"
+[theme.program.bake.sky2.set]
+resolution = "vec2(self.skyA.z * self.skyB.z, self.skyB.w)"
+time = "0.0"
+tint = "self.tint"
+tint2 = "self.tint2"
+params = "self.params"
+bake = "vec4(self.skyA.z, self.skyB.z, self.skyA.w, 2.0)"
+[[theme.program.variant]]
+id = "cyberpunk_night_city"
+[[theme.program.variant]]
+id = "cyberpunk_night_city_cyan"
+name = "Night City (cyan)"
+desc = "The same city in cyan with a yellow accent"
+[theme.program.variant.u]
+tint = "hexc(0x00F0FF)"
+params = "hexc(0xFCEE09)"
+[[theme.program.variant]]
+id = "cyberpunk_night_city_rain"
+name = "Night City (rain)"
+desc = "The same city under rain and low cloud"
+[theme.program.variant.u]
+params3 = "vec4(0.9, 0.4, 0.8, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme]]
+id = "synthwave"
+title = "Synthwave: a neon night, a lens filter and a screen that turns to code."
+bg = 0x0B0620
+
+[[theme.program]]
+id = "synthwave_tape"
+name = "Synthwave tape"
+kind = "post"
+main = "synthwave/synthwave.agsl"
+desc = "Tape noise, tracking lines and pink and cyan edges"
+[theme.program.u]
+tint = "hexc(0xFF2E93)"
+tint2 = "hexc(0x39E6FF)"
+
+[[theme.program]]
+id = "synthwave_scene"
+name = "Synthwave scene"
+kind = "gen"
+main = "synthwave/synth.agsl"
+desc = "A slit sun, a neon ridge and a rolling perspective grid"
+[theme.program.u]
+tint = "hexc(0xFF2E97)"
+tint2 = "hexc(0x18E4FF)"
+params = "hexc(0xFFE45C)"
+params2 = "hexc(0xFF9E1F)"
+params3 = "hexc(0xFF2E97)"
+
+[[theme.program]]
+id = "synthwave_filter"
+name = "Synthwave lens"
+kind = "post"
+main = "synthwave/filter.agsl"
+desc = "A soft pink and cyan vignette, a warm light leak and a faint anamorphic streak"
+[theme.program.u]
+tint = "hexc(0xFF2E97)"
+tint2 = "hexc(0x18E4FF)"
+params = "hexc(0xFF9E1F)"
+
+[[theme.program]]
+id = "synthwave_surge"
+name = "Synthwave surge"
+kind = "post"
+main = "synthwave/synthwave_surge_overlay.agsl"
+desc = "Code rains down and turns the screen from pink to blue and back"
+[theme.program.u]
+tint = "hexc(0x18E4FF)"
+tint2 = "hexc(0xFF2E97)"
+params = "hexc(0x3D8BFF)"
+
+[[theme.program]]
+id = "synthwave_hacker_title"
+name = "Synthwave hacker title"
+kind = "post"
+main = "synthwave/hacker.agsl"
+desc = "Letters flicker into code and settle, in blue metal"
+[theme.program.u]
+tint = "hexc(0x18E4FF)"
+tint2 = "hexc(0xFF2E97)"
+params = "hexc(0x3D8BFF)"
+
+[[theme.program]]
+id = "synthwave_screen_glitch"
+name = "Synthwave screen glitch"
+kind = "post"
+main = "synthwave/synthwave_screen.agsl"
+desc = "Slices of the screen turn to code, blue then pink"
+[theme.program.u]
+tint = "hexc(0x18E4FF)"
+tint2 = "hexc(0xFF2E97)"
+
+[[theme]]
+id = "expedition"
+title = "Expedition 33: the Gommage, petals blowing across the screen."
+bg = 0x1D1917
+
+[[theme.program]]
+id = "expedition_petals_back"
+name = "Gommage petals (back)"
+kind = "gen"
+main = "expedition/expedition_back.agsl"
+desc = "Crimson, dark and pale petals and streams of them blowing behind the interface"
+[theme.program.u]
+tint = "hexc(0xB3262E)"
+tint2 = "hexc(0xF2C6C6)"
+params = "vec4(0.0, 0.0, 0.0, 0.0)"
+params2 = "vec4(0.0, 0.0, 0.0, 0.0)"
+[[theme.program.variant]]
+id = "expedition_petals_back"
+[[theme.program.variant]]
+id = "expedition_petals_back_light"
+name = "Gommage petals (back, light)"
+desc = "The same petals on the light look"
+[theme.program.variant.u]
+params2 = "vec4(1.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "expedition_petals_front"
+name = "Gommage petals (front)"
+kind = "post"
+main = "expedition/expedition_front.agsl"
+desc = "A few big petals and a thin stream drifting in front, with a gust now and then"
+[theme.program.u]
+tint = "hexc(0xB3262E)"
+tint2 = "hexc(0xF2C6C6)"
+params = "vec4(0.0, 0.0, 0.0, 0.0)"
+params2 = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "expedition_gommage"
+name = "Gommage"
+kind = "post"
+main = "expedition/gommage_body.agsl"
+desc = "Whatever is on screen crumbles into petals and blows away, then returns"
+[theme.program.u]
+tint = "hexc(0xB3262E)"
+tint2 = "hexc(0xF2C6C6)"
+params = "hexc(0xC9A86A)"
+params2 = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme]]
+id = "lunar"
+title = "Lunar New Year: blossom petals in lucky red."
+bg = 0x2A0F14
+
+[[theme.program]]
+id = "lunar_petals_back"
+name = "Blossom petals (back)"
+kind = "gen"
+main = "lunar/lunar_back.agsl"
+desc = "Red and blossom-white petals drifting behind the interface"
+[theme.program.u]
+tint = "hexc(0xC8102E)"
+tint2 = "hexc(0xFFF1E0)"
+params = "vec4(0.0, 0.0, 0.0, 0.0)"
+params2 = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "lunar_petals_front"
+name = "Blossom petals (front)"
+kind = "post"
+main = "lunar/lunar_front.agsl"
+desc = "Big petals and a ribbon of them in front, with a gust now and then"
+[theme.program.u]
+tint = "hexc(0xC8102E)"
+tint2 = "hexc(0xFFF1E0)"
+params = "vec4(0.0, 0.0, 0.0, 0.0)"
+params2 = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "lunar_gommage"
+name = "Lunar petal burn"
+kind = "post"
+main = "lunar/lunar_gommage.agsl"
+desc = "The screen turns to petals and gold, and blows away"
+[theme.program.u]
+tint = "hexc(0xC8102E)"
+tint2 = "hexc(0xFFF1E0)"
+params = "hexc(0xF5C242)"
+params2 = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme]]
+id = "celestial"
+title = "Celestial: a volumetric sky of clouds and light."
+bg = 0x0A0F24
+
+[[theme.program]]
+id = "celestial_sky"
+name = "Celestial sky"
+kind = "gen"
+main = "celestial/celestial_main.agsl"
+desc = "A raymarched volume of cloud and light that goes from day to night"
+[theme.program.u]
+params = "vec4(0.5 + 0.5 * sin(c.time * 0.052), 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "celestial_clouds"
+name = "Celestial clouds"
+kind = "post"
+main = "celestial/celestial_overlay.agsl"
+desc = "Clouds drifting over the picture, lit by the hour"
+[theme.program.u]
+params = "vec4(0.5 + 0.5 * sin(c.time * 0.052), 0.0, 0.0, 0.0)"
+
+[[theme]]
+id = "dune"
+title = "Dune: a desert with two suns and a sandstorm."
+bg = 0x1A0E08
+
+[[theme.program]]
+id = "dune_desert"
+name = "Dune desert"
+kind = "gen"
+main = "dune/dune_back.agsl"
+desc = "Dunes, haze and the suns and moons of the hour"
+[theme.program.u]
+params = "vec4((c.time * 0.2 + 8.0) % 24.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "dune_sand"
+name = "Dune sand"
+kind = "post"
+main = "dune/dune_front.agsl"
+desc = "Gusts of sand streaming across the picture"
+[theme.program.u]
+params = "vec4((c.time * 0.2 + 8.0) % 24.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "dune_storm"
+name = "Dune sandstorm"
+kind = "post"
+main = "dune/dune_storm_content.agsl"
+desc = "The picture shears and fills with sand in a storm that comes and goes"
+[theme.program.u]
+tint = "hexc(0xE8B070)"
+tint2 = "hexc(0xFFE6B8)"
+
+[[theme]]
+id = "moebius"
+title = "Moebius: the hand-drawn deserts of Jean Giraud."
+bg = 0xF7E2A4
+
+[[theme.program]]
+id = "moebius_desert"
+mod = "p_moebius_back"
+name = "Moebius desert"
+kind = "gen"
+main = "moebius/moebius_back.agsl"
+desc = "Flat colour, thin ink lines, pen hatching and stipple: mesas, spires, a flock and a huge moon"
+[theme.program.u]
+params = "vec4(hexc(0x2C4EAE).x, hexc(0x2C4EAE).y, hexc(0x2C4EAE).z, 1.0)"
+params2 = "vec4(hexc(0xF7E2A4).x, hexc(0xF7E2A4).y, hexc(0xF7E2A4).z, 1.0)"
+params3 = "vec4(hexc(0xF5D36A).x, hexc(0xF5D36A).y, hexc(0xF5D36A).z, 1.0)"
+params4 = "vec4(hexc(0xE0A24E).x, hexc(0xE0A24E).y, hexc(0xE0A24E).z, 1.0)"
+params5 = "vec4(hexc(0xD88A7A).x, hexc(0xD88A7A).y, hexc(0xD88A7A).z, 1.0)"
+params6 = "vec4(hexc(0xB9A2CC).x, hexc(0xB9A2CC).y, hexc(0xB9A2CC).z, 1.0)"
+params7 = "vec4(hexc(0xF0D49A).x, hexc(0xF0D49A).y, hexc(0xF0D49A).z, 1.0)"
+params8 = "vec4(hexc(0x6FAE7C).x, hexc(0x6FAE7C).y, hexc(0x6FAE7C).z, 1.0)"
+params9 = "vec4(hexc(0xFCF3DD).x, hexc(0xFCF3DD).y, hexc(0xFCF3DD).z, 1.0)"
+params10 = "vec4(hexc(0x5B5A9A).x, hexc(0x5B5A9A).y, hexc(0x5B5A9A).z, 1.0)"
+params11 = "vec4(hexc(0xAFCDEB).x, hexc(0xAFCDEB).y, hexc(0xAFCDEB).z, 1.0)"
+params12 = "vec4(hexc(0xA9C9EA).x, hexc(0xA9C9EA).y, hexc(0xA9C9EA).z, 0.0)"
+params13 = "vec4(0.3, 0.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.3)"
+tint = "hexc(0x1E2A3A)"
+tint2 = "hexc(0xE0643A)"
+[[theme.program.variant]]
+id = "moebius_desert"
+[[theme.program.variant]]
+id = "moebius_desert_night"
+name = "Moebius desert (night)"
+desc = "The same desert under a glowing moon and stars"
+[theme.program.variant.u]
+params = "vec4(hexc(0x070A24).x, hexc(0x070A24).y, hexc(0x070A24).z, 1.0)"
+params2 = "vec4(hexc(0xD9724E).x, hexc(0xD9724E).y, hexc(0xD9724E).z, 1.0)"
+params3 = "vec4(hexc(0xF2A25C).x, hexc(0xF2A25C).y, hexc(0xF2A25C).z, 1.0)"
+params4 = "vec4(hexc(0x8A5A8E).x, hexc(0x8A5A8E).y, hexc(0x8A5A8E).z, 1.0)"
+params5 = "vec4(hexc(0x6B4A86).x, hexc(0x6B4A86).y, hexc(0x6B4A86).z, 1.0)"
+params6 = "vec4(hexc(0x4B4A93).x, hexc(0x4B4A93).y, hexc(0x4B4A93).z, 1.0)"
+params7 = "vec4(hexc(0x3A3068).x, hexc(0x3A3068).y, hexc(0x3A3068).z, 1.0)"
+params8 = "vec4(hexc(0x3E8F8A).x, hexc(0x3E8F8A).y, hexc(0x3E8F8A).z, 1.0)"
+params9 = "vec4(hexc(0x8F9BD4).x, hexc(0x8F9BD4).y, hexc(0x8F9BD4).z, 1.0)"
+params10 = "vec4(hexc(0x0E1030).x, hexc(0x0E1030).y, hexc(0x0E1030).z, 1.0)"
+params11 = "vec4(hexc(0x2B2E78).x, hexc(0x2B2E78).y, hexc(0x2B2E78).z, 1.0)"
+params12 = "vec4(hexc(0x8D9BD3).x, hexc(0x8D9BD3).y, hexc(0x8D9BD3).z, 1.0)"
+params13 = "vec4(0.3, 0.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.3)"
+tint = "hexc(0x0A0C26)"
+tint2 = "hexc(0xFF7A4A)"
+[[theme.program.variant]]
+id = "moebius_desert_storm"
+name = "Moebius desert (storm)"
+desc = "The same desert under a storm: dark cloud, rain and lightning"
+[theme.program.variant.u]
+params = "vec4(hexc(0x2C4EAE).x, hexc(0x2C4EAE).y, hexc(0x2C4EAE).z, 1.0)"
+params2 = "vec4(hexc(0xF7E2A4).x, hexc(0xF7E2A4).y, hexc(0xF7E2A4).z, 1.0)"
+params3 = "vec4(hexc(0xF5D36A).x, hexc(0xF5D36A).y, hexc(0xF5D36A).z, 1.0)"
+params4 = "vec4(hexc(0xE0A24E).x, hexc(0xE0A24E).y, hexc(0xE0A24E).z, 1.0)"
+params5 = "vec4(hexc(0xD88A7A).x, hexc(0xD88A7A).y, hexc(0xD88A7A).z, 1.0)"
+params6 = "vec4(hexc(0xB9A2CC).x, hexc(0xB9A2CC).y, hexc(0xB9A2CC).z, 1.0)"
+params7 = "vec4(hexc(0xF0D49A).x, hexc(0xF0D49A).y, hexc(0xF0D49A).z, 1.0)"
+params8 = "vec4(hexc(0x6FAE7C).x, hexc(0x6FAE7C).y, hexc(0x6FAE7C).z, 1.0)"
+params9 = "vec4(hexc(0xFCF3DD).x, hexc(0xFCF3DD).y, hexc(0xFCF3DD).z, 1.0)"
+params10 = "vec4(hexc(0x5B5A9A).x, hexc(0x5B5A9A).y, hexc(0x5B5A9A).z, 1.0)"
+params11 = "vec4(hexc(0xAFCDEB).x, hexc(0xAFCDEB).y, hexc(0xAFCDEB).z, 1.0)"
+params12 = "vec4(hexc(0xA9C9EA).x, hexc(0xA9C9EA).y, hexc(0xA9C9EA).z, 0.0)"
+params13 = "vec4(1.0, 0.0, 0.8, 0.0)"
+params14 = "vec4(1.0, 0.0, 0.0, 0.8)"
+tint = "hexc(0x1E2A3A)"
+tint2 = "hexc(0xE0643A)"
+
+[[theme.program]]
+id = "moebius_paper"
+name = "Moebius paper"
+kind = "post"
+main = "moebius/moebius_front.agsl"
+desc = "The grain of the paper and a few seeds drifting up, all in ink"
+[theme.program.u]
+tint = "hexc(0x1E2A3A)"
+tint2 = "hexc(0xE0643A)"
+
+[[theme.program]]
+id = "moebius_rain"
+name = "Moebius rain"
+kind = "post"
+main = "moebius/moebius_weather.agsl"
+desc = "Pen-drawn rain streaks over the picture"
+[theme.program.u]
+tint = "hexc(0x1E2A3A)"
+params13 = "vec4(0.0, 0.0, 1.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.4)"
+[[theme.program.variant]]
+id = "moebius_rain"
+[[theme.program.variant]]
+id = "moebius_snow"
+name = "Moebius snow"
+desc = "Pen-drawn snow drifting over the picture"
+[theme.program.variant.u]
+params13 = "vec4(0.0, 0.0, 0.0, 1.0)"
+
+[[theme]]
+id = "ghibli"
+title = "Ghibli: the Valley of the Wind by day and night, and the Toxic Jungle."
+bg = 0xDDEFF2
+
+[[theme.program]]
+id = "ghibli_valley"
+mod = "p_ghibli_back"
+name = "Valley of the Wind"
+kind = "gen"
+main = "ghibli/ghibli_back.agsl"
+desc = "Pen and ink: windmills on green hills, thatched cottages, drifting clouds and a glider"
+[theme.program.u]
+params = "vec4(hex3(0x5FA3D8).x, hex3(0x5FA3D8).y, hex3(0x5FA3D8).z, 1.0)"
+params2 = "vec4(hex3(0xDDEFF2).x, hex3(0xDDEFF2).y, hex3(0xDDEFF2).z, 1.0)"
+params3 = "vec4(hex3(0x9CB9C9).x, hex3(0x9CB9C9).y, hex3(0x9CB9C9).z, 1.0)"
+params4 = "vec4(hex3(0x7FB06A).x, hex3(0x7FB06A).y, hex3(0x7FB06A).z, 1.0)"
+params5 = "vec4(hex3(0x5E9A4F).x, hex3(0x5E9A4F).y, hex3(0x5E9A4F).z, 1.0)"
+params6 = "vec4(hex3(0xFBFAF2).x, hex3(0xFBFAF2).y, hex3(0xFBFAF2).z, 1.0)"
+params7 = "vec4(hex3(0x5B7FA6).x, hex3(0x5B7FA6).y, hex3(0x5B7FA6).z, 1.0)"
+params8 = "vec4(hex3(0xD9A05B).x, hex3(0xD9A05B).y, hex3(0xD9A05B).z, 1.0)"
+params9 = "vec4(0.0, 0.0, 0.0, 0.0)"
+params10 = "vec4(hex3(0xB5532F).x, hex3(0xB5532F).y, hex3(0xB5532F).z, 1.0)"
+params11 = "vec4(hex3(0xD8C39A).x, hex3(0xD8C39A).y, hex3(0xD8C39A).z, 1.0)"
+params12 = "vec4(hex3(0xE8EEFF).x, hex3(0xE8EEFF).y, hex3(0xE8EEFF).z, 0.0)"
+params13 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.3)"
+params15 = "vec4(hex3(0xFFF0B0).x, hex3(0xFFF0B0).y, hex3(0xFFF0B0).z, 1.0)"
+tint = "hexc(0x1F3B55)"
+tint2 = "hexc(0x2E73B5)"
+[[theme.program.variant]]
+id = "ghibli_valley"
+[[theme.program.variant]]
+id = "ghibli_valley_night"
+name = "Valley of the Wind (night)"
+desc = "The valley under the moon, with glowing windows"
+[theme.program.variant.u]
+params = "vec4(hex3(0x0A1030).x, hex3(0x0A1030).y, hex3(0x0A1030).z, 1.0)"
+params2 = "vec4(hex3(0x3A4C7A).x, hex3(0x3A4C7A).y, hex3(0x3A4C7A).z, 1.0)"
+params3 = "vec4(hex3(0x3A4F70).x, hex3(0x3A4F70).y, hex3(0x3A4F70).z, 1.0)"
+params4 = "vec4(hex3(0x2F4F46).x, hex3(0x2F4F46).y, hex3(0x2F4F46).z, 1.0)"
+params5 = "vec4(hex3(0x23403A).x, hex3(0x23403A).y, hex3(0x23403A).z, 1.0)"
+params6 = "vec4(hex3(0xA9B8DA).x, hex3(0xA9B8DA).y, hex3(0xA9B8DA).z, 1.0)"
+params7 = "vec4(hex3(0x0E1830).x, hex3(0x0E1830).y, hex3(0x0E1830).z, 1.0)"
+params8 = "vec4(hex3(0xE0B070).x, hex3(0xE0B070).y, hex3(0xE0B070).z, 1.0)"
+params9 = "vec4(0.0, 0.0, 0.0, 0.0)"
+params10 = "vec4(hex3(0x8A4A3A).x, hex3(0x8A4A3A).y, hex3(0x8A4A3A).z, 1.0)"
+params11 = "vec4(hex3(0x8A8AA0).x, hex3(0x8A8AA0).y, hex3(0x8A8AA0).z, 1.0)"
+params12 = "vec4(hex3(0xE8EEFF).x, hex3(0xE8EEFF).y, hex3(0xE8EEFF).z, 1.0)"
+params13 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.3)"
+params15 = "vec4(hex3(0xFFF0B0).x, hex3(0xFFF0B0).y, hex3(0xFFF0B0).z, 1.0)"
+tint = "hexc(0x0B1230)"
+tint2 = "hexc(0xF2C46A)"
+[[theme.program.variant]]
+id = "ghibli_jungle"
+name = "Toxic Jungle"
+desc = "Towers of giant fungus in fog, glowing mushrooms and an Ohmu with blue eyes"
+[theme.program.variant.u]
+params = "vec4(hex3(0x0B1A33).x, hex3(0x0B1A33).y, hex3(0x0B1A33).z, 1.0)"
+params2 = "vec4(hex3(0x1C4B63).x, hex3(0x1C4B63).y, hex3(0x1C4B63).z, 1.0)"
+params3 = "vec4(hex3(0x25506A).x, hex3(0x25506A).y, hex3(0x25506A).z, 1.0)"
+params4 = "vec4(hex3(0x1B3F57).x, hex3(0x1B3F57).y, hex3(0x1B3F57).z, 1.0)"
+params5 = "vec4(hex3(0x10303F).x, hex3(0x10303F).y, hex3(0x10303F).z, 1.0)"
+params6 = "vec4(hex3(0xBFE3DC).x, hex3(0xBFE3DC).y, hex3(0xBFE3DC).z, 1.0)"
+params7 = "vec4(hex3(0x08141F).x, hex3(0x08141F).y, hex3(0x08141F).z, 1.0)"
+params8 = "vec4(hex3(0xC98FB0).x, hex3(0xC98FB0).y, hex3(0xC98FB0).z, 1.0)"
+params9 = "vec4(1.0, 0.0, 0.0, 0.0)"
+params10 = "vec4(hex3(0xB04A6A).x, hex3(0xB04A6A).y, hex3(0xB04A6A).z, 1.0)"
+params11 = "vec4(hex3(0x2FD3B5).x, hex3(0x2FD3B5).y, hex3(0x2FD3B5).z, 1.0)"
+params12 = "vec4(hex3(0xE8EEFF).x, hex3(0xE8EEFF).y, hex3(0xE8EEFF).z, 0.0)"
+params13 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.3, 0.0, 0.3)"
+params15 = "vec4(hex3(0xFFF0B0).x, hex3(0xFFF0B0).y, hex3(0xFFF0B0).z, 1.0)"
+tint = "hexc(0x07141B)"
+tint2 = "hexc(0x5ED3FF)"
+[[theme.program.variant]]
+id = "ghibli_valley_rain"
+name = "Valley of the Wind (rain)"
+desc = "The valley under a rain cloud"
+[theme.program.variant.u]
+params = "vec4(hex3(0x5FA3D8).x, hex3(0x5FA3D8).y, hex3(0x5FA3D8).z, 1.0)"
+params2 = "vec4(hex3(0xDDEFF2).x, hex3(0xDDEFF2).y, hex3(0xDDEFF2).z, 1.0)"
+params3 = "vec4(hex3(0x9CB9C9).x, hex3(0x9CB9C9).y, hex3(0x9CB9C9).z, 1.0)"
+params4 = "vec4(hex3(0x7FB06A).x, hex3(0x7FB06A).y, hex3(0x7FB06A).z, 1.0)"
+params5 = "vec4(hex3(0x5E9A4F).x, hex3(0x5E9A4F).y, hex3(0x5E9A4F).z, 1.0)"
+params6 = "vec4(hex3(0xFBFAF2).x, hex3(0xFBFAF2).y, hex3(0xFBFAF2).z, 1.0)"
+params7 = "vec4(hex3(0x5B7FA6).x, hex3(0x5B7FA6).y, hex3(0x5B7FA6).z, 1.0)"
+params8 = "vec4(hex3(0xD9A05B).x, hex3(0xD9A05B).y, hex3(0xD9A05B).z, 1.0)"
+params9 = "vec4(0.0, 0.0, 0.0, 0.0)"
+params10 = "vec4(hex3(0xB5532F).x, hex3(0xB5532F).y, hex3(0xB5532F).z, 1.0)"
+params11 = "vec4(hex3(0xD8C39A).x, hex3(0xD8C39A).y, hex3(0xD8C39A).z, 1.0)"
+params12 = "vec4(hex3(0xE8EEFF).x, hex3(0xE8EEFF).y, hex3(0xE8EEFF).z, 0.0)"
+params13 = "vec4(0.9, 0.3, 0.8, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.3)"
+params15 = "vec4(hex3(0xFFF0B0).x, hex3(0xFFF0B0).y, hex3(0xFFF0B0).z, 1.0)"
+tint = "hexc(0x1F3B55)"
+tint2 = "hexc(0x2E73B5)"
+
+[[theme.program]]
+id = "ghibli_paper"
+mod = "p_ghibli_front"
+name = "Ghibli paper"
+kind = "post"
+main = "ghibli/ghibli_front.agsl"
+desc = "The grain of the paper and seeds on the wind, or glowing spores in the jungle"
+[theme.program.u]
+params = "vec4(hex3(0x5FA3D8).x, hex3(0x5FA3D8).y, hex3(0x5FA3D8).z, 1.0)"
+params2 = "vec4(hex3(0xDDEFF2).x, hex3(0xDDEFF2).y, hex3(0xDDEFF2).z, 1.0)"
+params3 = "vec4(hex3(0x9CB9C9).x, hex3(0x9CB9C9).y, hex3(0x9CB9C9).z, 1.0)"
+params4 = "vec4(hex3(0x7FB06A).x, hex3(0x7FB06A).y, hex3(0x7FB06A).z, 1.0)"
+params5 = "vec4(hex3(0x5E9A4F).x, hex3(0x5E9A4F).y, hex3(0x5E9A4F).z, 1.0)"
+params6 = "vec4(hex3(0xFBFAF2).x, hex3(0xFBFAF2).y, hex3(0xFBFAF2).z, 1.0)"
+params7 = "vec4(hex3(0x5B7FA6).x, hex3(0x5B7FA6).y, hex3(0x5B7FA6).z, 1.0)"
+params8 = "vec4(hex3(0xD9A05B).x, hex3(0xD9A05B).y, hex3(0xD9A05B).z, 1.0)"
+params9 = "vec4(0.0, 0.0, 0.0, 0.0)"
+params10 = "vec4(hex3(0xB5532F).x, hex3(0xB5532F).y, hex3(0xB5532F).z, 1.0)"
+params11 = "vec4(hex3(0xD8C39A).x, hex3(0xD8C39A).y, hex3(0xD8C39A).z, 1.0)"
+params12 = "vec4(hex3(0xE8EEFF).x, hex3(0xE8EEFF).y, hex3(0xE8EEFF).z, 0.0)"
+params13 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.3)"
+params15 = "vec4(hex3(0xFFF0B0).x, hex3(0xFFF0B0).y, hex3(0xFFF0B0).z, 1.0)"
+tint = "hexc(0x1F3B55)"
+tint2 = "hexc(0x2E73B5)"
+[[theme.program.variant]]
+id = "ghibli_paper"
+[[theme.program.variant]]
+id = "ghibli_spores"
+name = "Ghibli spores"
+desc = "Glowing spores of the Toxic Jungle"
+[theme.program.variant.u]
+params = "vec4(hex3(0x0B1A33).x, hex3(0x0B1A33).y, hex3(0x0B1A33).z, 1.0)"
+params2 = "vec4(hex3(0x1C4B63).x, hex3(0x1C4B63).y, hex3(0x1C4B63).z, 1.0)"
+params3 = "vec4(hex3(0x25506A).x, hex3(0x25506A).y, hex3(0x25506A).z, 1.0)"
+params4 = "vec4(hex3(0x1B3F57).x, hex3(0x1B3F57).y, hex3(0x1B3F57).z, 1.0)"
+params5 = "vec4(hex3(0x10303F).x, hex3(0x10303F).y, hex3(0x10303F).z, 1.0)"
+params6 = "vec4(hex3(0xBFE3DC).x, hex3(0xBFE3DC).y, hex3(0xBFE3DC).z, 1.0)"
+params7 = "vec4(hex3(0x08141F).x, hex3(0x08141F).y, hex3(0x08141F).z, 1.0)"
+params8 = "vec4(hex3(0xC98FB0).x, hex3(0xC98FB0).y, hex3(0xC98FB0).z, 1.0)"
+params9 = "vec4(1.0, 0.0, 0.0, 0.0)"
+params10 = "vec4(hex3(0xB04A6A).x, hex3(0xB04A6A).y, hex3(0xB04A6A).z, 1.0)"
+params11 = "vec4(hex3(0x2FD3B5).x, hex3(0x2FD3B5).y, hex3(0x2FD3B5).z, 1.0)"
+params12 = "vec4(hex3(0xE8EEFF).x, hex3(0xE8EEFF).y, hex3(0xE8EEFF).z, 0.0)"
+params13 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 0.3)"
+params15 = "vec4(hex3(0xFFF0B0).x, hex3(0xFFF0B0).y, hex3(0xFFF0B0).z, 1.0)"
+tint = "hexc(0xE6F4EA)"
+tint2 = "hexc(0x5ED3FF)"
+
+[[theme]]
+id = "bladerunner"
+title = "Blade Runner: a rainy 3D night city, a holographic HUD and a screen that shears."
+bg = 0x050A0B
+
+[[theme.program]]
+id = "blade_city"
+mod = "p_blade_city"
+name = "Blade Runner city"
+kind = "gen"
+main = "bladerunner/blade_city.agsl"
+desc = "A rainy night city of towers and traffic lights, raymarched, with flying spinners"
+[theme.program.u]
+tint = "hexc(0xFFA43A)"
+tint2 = "hexc(0xFF003C)"
+params = "vec4(hex3(0x2FD6D0).x, hex3(0x2FD6D0).y, hex3(0x2FD6D0).z, 1.0)"
+params3 = "vec4(0.5, 0.3, 0.5, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
+[[theme.program.variant]]
+id = "blade_city"
+[[theme.program.variant]]
+id = "blade_city_clear"
+name = "Blade Runner city (clear)"
+desc = "The same city on a dry night"
+[theme.program.variant.u]
+params3 = "vec4(0.2, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "blade_hud"
+name = "Blade Runner HUD"
+kind = "post"
+main = "bladerunner/blade_overlay.agsl"
+desc = "A holographic HUD grid, a rolling line, phosphor tint, mains flicker and glitch slices"
+[theme.program.u]
+tint = "hexc(0x2FD6D0)"
+tint2 = "hexc(0xFF003C)"
+intensity = "0.8"
+
+[[theme.program]]
+id = "blade_title"
+name = "Blade Runner title"
+kind = "post"
+main = "bladerunner/blade_title.agsl"
+desc = "The letters shear and jitter in strips, then settle in warm light"
+[theme.program.u]
+tint = "hexc(0xFFA43A)"
+tint2 = "hexc(0xFF003C)"
+params = "hexc(0x2FD6D0)"
+
+[[theme.program]]
+id = "blade_screen"
+name = "Blade Runner screen glitch"
+kind = "post"
+main = "bladerunner/blade_screen.agsl"
+desc = "Strips of the screen shear sideways with hot and cool ghosts"
+[theme.program.u]
+tint2 = "hexc(0xFF003C)"
+params = "hexc(0x2FD6D0)"
+
+[[theme]]
+id = "turbotransform"
+title = "Turbo Transform: a red car that changes into a robot, in a metal city of blue light."
+bg = 0x05070D
+
+[[theme.program]]
+id = "turbo_city"
+mod = "p_turbo_city_main"
+name = "Turbo city"
+kind = "gen"
+main = "turbotransform/turbo_city_main.agsl"
+desc = "A metal city at night: towers in three layers, skyways with traffic, searchlights and hexagon plating, with a red car that changes into a robot every thirty seconds"
+[theme.program.u]
+tint = "hexc(0xD90F1A)"
+tint2 = "hexc(0x2E9BFF)"
+params = "hexc(0xCCD4E0)"
+
+[[theme.program]]
+id = "turbo_screen"
+name = "Turbo screen change"
+kind = "post"
+main = "turbotransform/turbo_screen_main.agsl"
+desc = "Cards break into plates that turn and slide about, seams lit and electricity arcing, every eight seconds"
+pre = "    let (w, h) = (c.w as f32, c.h as f32);\n    let mut tiles = [Vec4::splat(0.0); 12];\n    let mut t = 0;\n    while t < 6 {\n        let (col, row) = ((t % 2) as f32, (t / 2) as f32);\n        tiles[t] = vec4(w * (0.05 + 0.47 * col), h * (0.07 + 0.31 * row), w * 0.43, h * 0.27);\n        t += 1;\n    }"
+[theme.program.u]
+tint = "hexc(0xD90F1A)"
+tint2 = "hexc(0x2E9BFF)"
+rects = "tiles"
+params = "vec4(c.time % 8.0, 6.0, c.h as f32 * 0.07, 0.0)"
+
+[[theme]]
+id = "missions"
+title = "Mission S: signal red, black and white, with a laser line for every letter."
+bg = 0x0B0708
+
+[[theme.program]]
+id = "mission_screen"
+name = "Mission S screen burn"
+kind = "post"
+main = "missions/mission_screen.agsl"
+desc = "Cards are burned away by a running light, tile by tile, and drawn again in lines"
+pre = "    let (w, h) = (c.w as f32, c.h as f32);\n    let mut tiles = [Vec4::splat(0.0); 12];\n    let mut t = 0;\n    while t < 6 {\n        let (col, row) = ((t % 2) as f32, (t / 2) as f32);\n        tiles[t] = vec4(w * (0.05 + 0.47 * col), h * (0.07 + 0.31 * row), w * 0.43, h * 0.27);\n        t += 1;\n    }"
+[theme.program.u]
+tint = "hexc(0xD0202E)"
+tint2 = "hexc(0xD0202E)"
+params = "hexc(0xF1BCC0)"
+rects = "tiles"
+params3 = "vec4(c.time % 26.0, 6.0, 14.0, 0.0)"
+
+[[theme.program]]
+id = "mission_title"
+name = "Mission S title"
+kind = "post"
+main = "missions/mission_title.agsl"
+desc = "Each letter is drawn by its own laser line, catches a gloss, stays a while and burns away"
+[theme.program.u]
+tint = "hexc(0xF4F2F2)"
+tint2 = "hexc(0xD0202E)"
+params = "hexc(0xEA9BA1)"
+
+[[theme.program]]
+id = "mission_s_lines"
+mod = "p_mission_s"
+name = "Mission S lines"
+kind = "gen"
+main = "missions/mission_s.agsl"
+desc = "Silky red lines flow along the roof, belt and sill of the car, unite into the profile of a racing circuit, rise to its plan with a light racing round it and flow away again"
+pre = "    let m = super::th_missions_sample::sample(c.time);"
+[theme.program.u]
+params = "vec4(1.0, 0.0, 0.0, 0.0)"
+pts = "m.pts"
+ext = "m.ext"
+st = "m.st"
+sd = "m.sd"
+rv = "m.rv"
+[[theme.program.variant]]
+id = "mission_s_lines"
+[[theme.program.variant]]
+id = "mission_s_lines_light"
+name = "Mission S lines (light)"
+desc = "The same lines on the light look"
+[theme.program.variant.u]
+params = "vec4(0.0, 0.0, 0.0, 0.0)"
+
+[[theme]]
+id = "jedi"
+title = "Jedi: a battle above a planet, a hologram on the glass."
+bg = 0x060A11
+
+[[theme.program]]
+id = "jedi_front_red"
+mod = "p_jedi_front"
+name = "Jedi scan (Empire)"
+kind = "post"
+main = "jedi/jedi_front.agsl"
+desc = "A thin holo scan band and a few ships flying in front of the interface, in red kyber"
+[theme.program.u]
+tint = "hexc(0xFF4D4D)"
+tint2 = "hexc(0x6FD2FF)"
+params = "vec4(0.0, 0.0, 0.0, 0.0)"
+[[theme.program.variant]]
+id = "jedi_front_red"
+[[theme.program.variant]]
+id = "jedi_front_green"
+name = "Jedi scan (Resistance)"
+desc = "The same, in green kyber with the Resistance ships"
+[theme.program.variant.u]
+tint = "hexc(0x4DFF6A)"
+params = "vec4(0.0, 1.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "jedi_title"
+mod = "p_jedi_title_2"
+name = "Jedi hologram title"
+kind = "post"
+main = "jedi/jedi_title_2.agsl"
+desc = "Letters flicker in as a hologram, then turn to gold"
+[theme.program.u]
+tint = "hexc(0x6FD2FF)"
+tint2 = "hexc(0xFFE81F)"
+
+[[theme.program]]
+id = "jedi_hologram"
+mod = "p_jedi_projection_2"
+name = "Jedi hologram"
+kind = "post"
+main = "jedi/jedi_projection_2.agsl"
+desc = "The picture is projected as a scan-lined blue hologram"
+[theme.program.u]
+tint = "hexc(0x6FD2FF)"
+
+[[theme.program]]
+id = "p_death_star_bake"
+mod = "p_death_star_bake"
+name = ""
+kind = "lib"
+main = "jedi/death_star_bake.agsl"
+desc = ""
+
+[[theme.program]]
+id = "p_planet_bake"
+mod = "p_planet_bake"
+name = ""
+kind = "lib"
+main = "jedi/planet_bake.agsl"
+desc = ""
+
+[[theme.program]]
+id = "p_explosion_bake"
+mod = "p_explosion_bake"
+name = ""
+kind = "lib"
+main = "jedi/explosion_bake.agsl"
+desc = ""
+
+[[theme.program]]
+id = "jedi_battle"
+mod = "p_jedi_back"
+name = "Jedi battle"
+kind = "gen"
+main = "jedi/jedi_back.agsl"
+desc = "A fleet above a fiery planet: star destroyers, X-wings, a Death Star charging its superlaser, explosions, and a jump to hyperspace"
+[theme.program.u]
+tint = "hexc(0xFF4D4D)"
+tint2 = "hexc(0x6FD2FF)"
+params = "vec4(0.0, 0.0, 0.0, 0.0)"
+dsInfo = "vec4(320.0, 1.0, 0.0, 0.0)"
+plInfo = "vec4(2048.0, 1024.0, 1024.0, 512.0)"
+exInfo = "vec4(160.0, 4.0, 16.0, 1.0)"
+[theme.program.bake.dsAlbedo]
+mod = "p_death_star_bake"
+[theme.program.bake.dsAlbedo.set]
+resolution = "vec2(320.0, 320.0)"
+mode = "0.0"
+[theme.program.bake.dsNormal]
+mod = "p_death_star_bake"
+[theme.program.bake.dsNormal.set]
+resolution = "vec2(320.0, 320.0)"
+mode = "1.0"
+[theme.program.bake.plSurface]
+mod = "p_planet_bake"
+[theme.program.bake.plSurface.set]
+resolution = "vec2(2048.0, 1024.0)"
+mode = "0.0"
+[theme.program.bake.plClouds]
+mod = "p_planet_bake"
+[theme.program.bake.plClouds.set]
+resolution = "vec2(1024.0, 512.0)"
+mode = "1.0"
+[theme.program.bake.exAtlas]
+mod = "p_explosion_bake"
+[theme.program.bake.exAtlas.set]
+frameSize = "160.0"
+grid = "4.0"
+[[theme.program.variant]]
+id = "jedi_battle"
+[[theme.program.variant]]
+id = "jedi_battle_resistance"
+name = "Jedi battle (Resistance)"
+desc = "The same battle in green kyber, with the Resistance ships"
+[theme.program.variant.u]
+tint = "hexc(0x4DFF6A)"
+params = "vec4(0.0, 1.0, 0.0, 0.0)"
+
+[[theme]]
+id = "supermario"
+title = "Super Mario: a pixel-art overworld that runs by itself."
+bg = 0x5C94FC
+
+[[theme.program]]
+id = "mario_pixel_sky"
+mod = "p_pixel_back"
+name = "Pixel sky"
+kind = "gen"
+main = "supermario/pixel.agsl"
+desc = "A pixel-art sky: stars at night, a sun by day, blocky clouds and the weather"
+[theme.program.u]
+tint = "hexc(0xFFF3B0)"
+tint2 = "hexc(0xFFC72C)"
+params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
+params = "vec4(0.0, 0.0, 0.0, c.h as f32 * 0.12)"
+params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+[theme.program.define]
+LAYER_VALUE = "0.0"
+[[theme.program.variant]]
+id = "mario_pixel_sky"
+[[theme.program.variant]]
+id = "mario_pixel_sky_night"
+name = "Pixel sky (night)"
+desc = "The same sky at night, with stars"
+[theme.program.variant.u]
+params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
+[[theme.program.variant]]
+id = "mario_pixel_sky_rain"
+name = "Pixel sky (rain)"
+desc = "The same sky under rain"
+[theme.program.variant.u]
+params3 = "vec4(0.9, 0.4, 0.8, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "mario_pixel_clouds"
+mod = "p_pixel_mid"
+name = "Pixel clouds"
+kind = "post"
+main = "supermario/pixel.agsl"
+desc = "Blocky clouds and the weather drifting in front of a scene"
+[theme.program.u]
+tint = "hexc(0xFFF3B0)"
+tint2 = "hexc(0xFFC72C)"
+params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
+params = "vec4(0.0, 0.0, 0.0, c.h as f32 * 0.12)"
+params3 = "vec4(0.6, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+[theme.program.define]
+LAYER_VALUE = "1.0"
+
+[[theme.program]]
+id = "mario_runner"
+mod = "p_pixel_front"
+name = "Mario runner"
+kind = "post"
+main = "supermario/pixel.agsl"
+desc = "Mario runs along the ground in front of the picture, in pixels"
+[theme.program.u]
+tint = "hexc(0xFFF3B0)"
+tint2 = "hexc(0xFFC72C)"
+params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
+params = "vec4((c.time * 0.12 % 1.2 - 0.1) * c.w as f32, 0.0, c.time * 8.0, c.h as f32 * 0.12)"
+params11 = "vec4(0.0, 1.0, 0.0, 0.0)"
+params14 = "vec4(0.0, 0.0, 0.0, 1.0)"
+params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+[theme.program.define]
+LAYER_VALUE = "2.0"
+
+[[theme]]
+id = "minecraft"
+title = "Minecraft: a blocky overworld."
+bg = 0x5C94FC
+
+[[theme.program]]
+id = "mc_sky"
+mod = "p_minecraft_back"
+name = "Blocky sky"
+kind = "gen"
+main = "minecraft/minecraft.agsl"
+desc = "A blocky sky: square sun and moon, stars and square clouds, with the weather"
+[theme.program.u]
+tint = "hexc(0xFFFFFF)"
+tint2 = "hexc(0xFFFFFF)"
+params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
+params = "vec4(0.0, 0.0, 0.0, c.h as f32 * 0.12)"
+params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+[theme.program.define]
+LAYER_VALUE = "0.0"
+[[theme.program.variant]]
+id = "mc_sky"
+[[theme.program.variant]]
+id = "mc_sky_night"
+name = "Blocky sky (night)"
+desc = "The same sky at night"
+[theme.program.variant.u]
+params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(0.0, 0.0, 0.0, 0.0)"
+[[theme.program.variant]]
+id = "mc_sky_rain"
+name = "Blocky sky (rain)"
+desc = "The same sky under rain"
+[theme.program.variant.u]
+params3 = "vec4(0.9, 0.4, 0.8, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+
+[[theme.program]]
+id = "mc_clouds"
+mod = "p_minecraft_sky"
+name = "Blocky clouds"
+kind = "post"
+main = "minecraft/minecraft.agsl"
+desc = "Square clouds and the weather over a picture"
+[theme.program.u]
+tint = "hexc(0xFFFFFF)"
+tint2 = "hexc(0xFFFFFF)"
+params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
+params = "vec4(0.0, 0.0, 0.0, c.h as f32 * 0.12)"
+params3 = "vec4(0.6, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+[theme.program.define]
+LAYER_VALUE = "1.0"
+
+[[theme.program]]
+id = "mc_ground"
+mod = "p_minecraft_scene"
+name = "Blocky ground"
+kind = "post"
+main = "minecraft/minecraft.agsl"
+desc = "Grass and dirt blocks along the bottom of the picture"
+[theme.program.u]
+tint = "hexc(0xFFFFFF)"
+tint2 = "hexc(0xFFFFFF)"
+params2 = "vec4((c.h as f32 / 90.0).max(1.0), 0.0, 0.0, 0.0)"
+params = "vec4(0.0, 0.0, 0.0, c.h as f32 * 0.12)"
+params3 = "vec4(0.25, 0.0, 0.0, 0.0)"
+params4 = "vec4(0.0, 0.0, 1.0, 0.3)"
+params5 = "vec4(1.0, 0.0, 0.0, 0.0)"
+[theme.program.define]
+LAYER_VALUE = "2.0"
