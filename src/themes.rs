@@ -422,14 +422,33 @@ fn block(text: &str, tag: &str, lines: &[String]) -> Result<String> {
     ))
 }
 
-/// Register the generated files in a pixshade checkout: `src/shaders.rs`, `tools/kernels/src/lib.rs`, `scripts/gen-kernels.nu`.
+/// The directory of the `pixshade` crate in a checkout: `crates/pixshade` in a workspace, else the checkout itself.
+#[must_use]
+pub fn crate_dir(root: &Path) -> std::path::PathBuf {
+    let nested = root.join("crates/pixshade");
+    if nested.join("src/shaders.rs").exists() {
+        nested
+    } else {
+        root.to_path_buf()
+    }
+}
+
+/// Register the generated files in a pixshade checkout: `crates/pixshade/src/shaders.rs`, `tools/kernels/src/lib.rs`, `scripts/gen-kernels.nu`.
 ///
 /// # Errors
 /// When a marker block is missing.
 pub fn wire(root: &Path, tids: &[String]) -> Result<()> {
     let mut mods: Vec<String> = vec!["th_agsl".to_string()];
     mods.extend(tids.iter().map(|t| format!("th_{t}")));
-    let p = root.join("src/shaders.rs");
+    let krate = crate_dir(root);
+    let rel = krate.strip_prefix(root).map_or(String::new(), |r| {
+        if r.as_os_str().is_empty() {
+            String::new()
+        } else {
+            format!("{}/", r.display())
+        }
+    });
+    let p = krate.join("src/shaders.rs");
     let mut s = block(
         &fs::read_to_string(&p)?,
         "mods",
@@ -459,7 +478,7 @@ pub fn wire(root: &Path, tids: &[String]) -> Result<()> {
         .iter()
         .flat_map(|m| {
             [
-                format!("#[path = \"../../../src/shaders/{m}.rs\"]"),
+                format!("#[path = \"../../../{rel}src/shaders/{m}.rs\"]"),
                 format!("pub mod {m};"),
             ]
         })
@@ -512,7 +531,8 @@ pub fn groups_source(spec: &Spec) -> String {
 /// # Errors
 /// On an unreadable input or a program that does not translate.
 pub fn emit_all(corpus: &Corpus<'_>, pixshade: &Path) -> Result<Vec<String>> {
-    let shaders = pixshade.join("src/shaders");
+    let krate = crate_dir(pixshade);
+    let shaders = krate.join("src/shaders");
     let mut pre = Prelude::new(corpus)?;
     fs::write(shaders.join("th_agsl.rs"), pre.source()?)?;
     let mut notes = Vec::new();
@@ -524,10 +544,7 @@ pub fn emit_all(corpus: &Corpus<'_>, pixshade: &Path) -> Result<Vec<String>> {
     }
     let tids: Vec<String> = corpus.spec().theme.iter().map(|t| t.id.clone()).collect();
     wire(pixshade, &tids)?;
-    fs::write(
-        pixshade.join("src/th_groups.rs"),
-        groups_source(corpus.spec()),
-    )?;
+    fs::write(krate.join("src/th_groups.rs"), groups_source(corpus.spec()))?;
     Ok(notes)
 }
 

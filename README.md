@@ -30,7 +30,7 @@ registration (`// @themes:` blocks) into a pixshade checkout. Run `cargo fmt --a
 ## From Nushell
 
 ```sh
-nu scripts/agsl2rs.nu themes                 # regenerate into $PIXSHADE_DIR (default ~/Projects/pixshade)
+nu scripts/agsl2rs.nu themes                 # regenerate into $PIXSHADE_DIR (default ~/Projects/pixshade; the shader crate is found in `crates/pixshade`)
 nu scripts/agsl2rs.nu check [main]           # translate every main (or one)
 nu scripts/agsl2rs.nu translate -m sky sky.agsl
 ```
